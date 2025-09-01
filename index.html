@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Conecta Norte — Serviços Comunitários</title>
+  <meta name="description" content="Plataforma comunitária para cadastrar e encontrar serviços com contato via WhatsApp." />
+  <link rel="stylesheet" href="./assets/styles.css" />
+  <!-- Vue 3 & Vue Router via CDN -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js" defer></script>
+  <script src="https://unpkg.com/vue-router@4/dist/vue-router.global.prod.js" defer></script>
+  <!-- Icon font (Material Symbols) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+  <header class="site-header" role="banner">
+    <nav class="nav" aria-label="principal">
+      <a class="brand" href="#/">
+        <span class="material-symbols-rounded" aria-hidden="true">handshake</span>
+        <span>Conecta Norte</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="menu" id="menuBtn">
+        <span class="material-symbols-rounded" aria-hidden="true">menu</span>
+        <span class="sr-only">Abrir menu</span>
+      </button>
+      <ul id="menu" class="menu" hidden>
+        <li><a href="#/">Início</a></li>
+        <li><a href="#/cadastrar">Cadastrar serviço</a></li>
+        <li><a href="#/sobre">Sobre</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo" class="container" role="main" tabindex="-1">
+    <div id="app">
+      <!-- Vue Router outlet -->
+      <router-view></router-view>
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p>© <span id="year"></span> Conecta Norte — Projeto Integrador</p>
+    <a href="https://wa.me/5500000000000" target="_blank" rel="noopener">Fale no WhatsApp</a>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const btn = document.getElementById('menuBtn');
+    const menu = document.getElementById('menu');
+    btn?.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      if (expanded) { menu.setAttribute('hidden', ''); } else { menu.removeAttribute('hidden'); }
+    });
+  </script>
+</body>
+</html>
